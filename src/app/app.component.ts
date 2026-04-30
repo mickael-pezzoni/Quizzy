@@ -5,7 +5,7 @@ import { RouterOutlet } from '@angular/router';
   selector: 'app-root',
   imports: [RouterOutlet],
   template: `
-  <div class="bg-gradient-to-br from-blue-50 to-blue-100 w-full h-full">
+  <div class="bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 w-full h-full min-h-screen">
     <router-outlet />
   </div>
   `,
