@@ -16,21 +16,21 @@ import { CommonModule } from "@angular/common";
     <button
       [disabled]="selectedAnswer() !== undefined"
       (click)="onSelect(answer)"
-      class="w-full bg-gray-100  p-4 rounded-lg text-left transition 
+      class="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-left text-gray-200 transition
     {{
         selectedAnswer() && answer.isCorrect
-          ? 'bg-green-100 border border-green-500 text-green-800'
+          ? '!bg-emerald-500/20 !border-emerald-400/60 !text-emerald-300'
           : ''
       }}
       {{
         answer.id === selectedAnswer() && !answer.isCorrect
-          ? 'bg-red-100 border border-red-500 text-red-800'
+          ? '!bg-red-500/20 !border-red-400/60 !text-red-300'
           : ''
       }}
-      {{ selectedAnswer() === undefined ? 'hover:bg-blue-100' : '' }}
+      {{ selectedAnswer() === undefined ? 'hover:bg-indigo-500/15 hover:border-indigo-400/40 cursor-pointer' : 'cursor-default' }}
       "
     >
-      {{ $index + 1 }}. {{ answer.answer }}
+      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold mr-3 shrink-0">{{ $index + 1 }}</span>{{ answer.answer }}
     </button>
 
     }

@@ -19,26 +19,23 @@ import { QuizService, QuizStorage } from "./quiz.service";
 @Component({
   selector: "app-quiz",
   template: `
-    <div
-      class="flex items-center justify-center min-h-screen relative"
-    >
+    <div class="flex items-center justify-center min-h-screen relative p-4">
       <a
         routerLink="/home"
-        class="fixed cursor-pointer top-5 left-5 bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm px-4 py-2 rounded-lg shadow-md transition z-50"
+        class="fixed cursor-pointer top-5 left-5 bg-white/10 hover:bg-white/20 text-white text-sm px-4 py-2 rounded-lg border border-white/10 backdrop-blur-sm transition z-50"
       >
-        🏠 Accueil
+        ← Accueil
       </a>
 
       <a
         href="#"
-        class="fixed top-5 right-5 bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm px-4 py-2 rounded-lg shadow-md transition z-50"
+        class="fixed top-5 right-5 bg-white/10 hover:bg-white/20 text-white text-sm px-4 py-2 rounded-lg border border-white/10 backdrop-blur-sm transition z-50"
         download
       >
-        ⬇️ Télécharger le quiz
+        ⬇️ Télécharger
       </a>
-      <div
-        class="w-full max-w-xl min-h-[600px] flex justify-center items-center flex-col bg-white rounded-2xl shadow-lg p-8"
-      >
+
+      <div class="w-full max-w-xl min-h-[600px] flex justify-center items-center flex-col bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl p-8">
         @if (!isFinish()) {
 
         <app-slides
@@ -55,21 +52,21 @@ import { QuizService, QuizStorage } from "./quiz.service";
             let-index="index"
             let-isLastSlide="isLastSlide"
           >
-            <div class="flex justify-between items-center mb-4 w-full">
-              <h2 class="text-2xl font-bold">Question {{ index + 1 }}</h2>
-              <span class="text-gray-500"
-                >{{ index + 1 }} sur {{ questions().length }}</span
-              >
+            <div class="flex justify-between items-center mb-5 w-full">
+              <h2 class="text-xl font-bold text-white">Question {{ index + 1 }}</h2>
+              <span class="text-indigo-300 text-sm bg-indigo-500/20 px-3 py-1 rounded-full border border-indigo-400/20">
+                {{ index + 1 }} / {{ questions().length }}
+              </span>
             </div>
 
-            <div class="mb-6">
+            <div class="mb-6 w-full">
               <img
                 [src]="currentSlide?.image"
-                class="w-full h-64 object-cover rounded-lg shadow-md"
+                class="w-full h-56 object-cover rounded-xl shadow-lg border border-white/10"
               />
             </div>
 
-            <p class="text-lg mb-6">{{ currentSlide.question }}</p>
+            <p class="text-gray-200 text-lg mb-6 leading-relaxed">{{ currentSlide.question }}</p>
 
             <app-responses
               #responses
@@ -78,13 +75,13 @@ import { QuizService, QuizStorage } from "./quiz.service";
               (selectedAnswerChange)="onSelect(currentSlide, $event)"
             />
 
-            <div class="mt-6 flex justify-between">
+            <div class="mt-6 flex justify-between w-full">
               @let isDisabled = !responses.selectedAnswer() || isLastSlide;
 
               <button
                 [disabled]="index === 0"
                 (click)="slides.moveLeft()"
-                class="bg-blue-100 text-blue-400 px-6 py-2 rounded-lg transition"
+                class="bg-white/10 text-gray-300 px-6 py-2 rounded-lg border border-white/10 hover:bg-white/20 transition disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 ← Précédent
               </button>
@@ -92,7 +89,7 @@ import { QuizService, QuizStorage } from "./quiz.service";
                 (click)="slides.moveRight()"
                 [disabled]="isDisabled"
                 [class.disabled]="isDisabled"
-                class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"
+                class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-6 py-2 rounded-lg hover:from-indigo-500 hover:to-violet-500 transition shadow-lg shadow-indigo-500/25 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 Suivant →
               </button>
